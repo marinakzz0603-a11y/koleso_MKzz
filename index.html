@@ -133,7 +133,7 @@ textarea.inp{min-height:190px;resize:vertical;line-height:1.5}
         </div>
         <div class="row"><button class="link" id="editCopy" type="button">Изменить варианты</button><span id="poolInfo" class="foot" style="margin:0"></span></div>
       </div>
-      <div class="dock"><button class="btn" id="spin" type="button">Крутить</button><p class="foot">Сделала Марина Холина · <a href="https://t.me/mandarinkz_smm" target="_blank" rel="noopener">@mandarinkz_smm</a></p></div>
+      <div class="dock"><button class="btn" id="spin" type="button">Крутить</button><p class="foot"><a href="https://t.me/mandarinkz_smm" target="_blank" rel="noopener">@mandarinkz_smm</a></p></div>
     </section>
 
     <section class="screen" id="sList" hidden>
@@ -228,10 +228,10 @@ function draw(){var d=cv.width;if(!d)return;var n=S.pool.length,c=d/2,R=c-d*.03,
  for(var i=0;i<n;i++){var ci=i%PAL.length;if(n>1&&i===n-1&&ci===0)ci=2;var col=PAL[ci];
   ctx.beginPath();ctx.moveTo(c,c);ctx.arc(c,c,R,S.rot+i*a,S.rot+(i+1)*a);ctx.closePath();ctx.fillStyle=col[0];ctx.fill();
   ctx.lineWidth=d*.006;ctx.strokeStyle=sep;ctx.stroke();
-  var mid=S.rot+(i+.5)*a,flip=Math.cos(mid)<0,maxw=R*.7,lines=wrap(S.pool[i],maxw,n<=12&&R*.7*a>fs*2.4);
-  ctx.save();ctx.translate(c,c);ctx.rotate(flip?mid+Math.PI:mid);ctx.fillStyle=col[1];
+  var mid=S.rot+(i+.5)*a,maxw=R*.7,lines=wrap(S.pool[i],maxw,n<=12&&R*.7*a>fs*2.4);
+  ctx.save();ctx.translate(c,c);ctx.rotate(mid);ctx.fillStyle=col[1];
   var lh=fs*1.08,y0=-(lines.length-1)*lh/2;
-  lines.forEach(function(L,li){var y=y0+li*lh;if(flip){ctx.textAlign='left';ctx.fillText(L,-(R-d*.045),y)}else{ctx.textAlign='right';ctx.fillText(L,R-d*.045,y)}});
+  lines.forEach(function(L,li){var y=y0+li*lh;ctx.textAlign='right';ctx.fillText(L,R-d*.045,y)});
   ctx.restore()}
  ctx.beginPath();ctx.arc(c,c,R,0,Math.PI*2);ctx.lineWidth=d*.018;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.stroke();
  ctx.beginPath();ctx.arc(c,c,R+d*.012,0,Math.PI*2);ctx.lineWidth=d*.004;ctx.strokeStyle='rgba(16,20,28,.35)';ctx.stroke();
